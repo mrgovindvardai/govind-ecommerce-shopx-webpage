@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | ShopX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0e0e0e;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* Teal Glow Background */
+body::before{
+content:"";
+position:absolute;
+width:800px;
+height:800px;
+background:radial-gradient(circle, rgba(24,199,181,0.5) 0%, transparent 70%);
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+filter:blur(120px);
+animation:glowMove 8s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove{
+from{ transform:translate(-45%,-50%);}
+to{ transform:translate(-55%,-50%);}
+}
+
+/* Welcome Box */
+.container{
+position:relative;
+z-index:1;
+animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+font-size:60px;
+color:#f5d8a8;
+margin-bottom:20px;
+letter-spacing:2px;
+}
+
+p{
+color:#ccc;
+font-size:18px;
+margin-bottom:40px;
+}
+
+button{
+padding:15px 40px;
+border:none;
+border-radius:30px;
+background:#18c7b5;
+color:black;
+font-weight:600;
+font-size:16px;
+cursor:pointer;
+transition:0.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #18c7b5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Welcome to ShopX</h1>
+<p>Next Generation Shopping Experience</p>
+<button onclick="enterStore()">Enter Store</button>
+</div>
+
+<script>
+function enterStore(){
+window.location.href="login.html"; 
+/* Replace index.html with your homepage file name */
+}
+</script>
+
+</body>
+</html>

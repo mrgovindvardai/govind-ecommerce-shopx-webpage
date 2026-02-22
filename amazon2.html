@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopX - Premium Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body{ background:#f4f6f9; }
+
+/* NAVBAR */
+.navbar{ background:#0f1111; color:white; display:flex; align-items:center; justify-content:space-between; padding:15px 50px; position: sticky; top: 0; z-index: 1000; }
+.logo{ font-size:24px; font-weight:700; color:#ff9900; text-decoration: none; }
+.search-bar{ flex:1; margin:0 30px; display:flex; }
+.search-bar input{ flex:1; padding:10px; border:none; border-radius:4px 0 0 4px; outline: none; }
+.search-bar button{ padding:10px 15px; background:#ff9900; border:none; cursor:pointer; border-radius:0 4px 4px 0; font-weight: 600; }
+.nav-links{ display:flex; gap:20px; }
+.nav-links a{ color:white; text-decoration:none; font-size: 14px; }
+.nav-links a:hover{ color:#ff9900; }
+
+/* HERO */
+.hero{ height:300px; background:linear-gradient(135deg,#232f3e,#131921); color:white; display:flex; align-items:center; justify-content:center; text-align:center; flex-direction:column; padding: 20px; }
+.hero h1{ font-size:36px; margin-bottom:10px; }
+
+/* PRODUCTS GRID */
+.products{ padding:40px; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:25px; max-width: 1400px; margin: 0 auto; }
+.card{ background:white; border-radius:12px; padding:15px; box-shadow:0 6px 15px rgba(0,0,0,0.05); transition:0.3s; display: flex; flex-direction: column; }
+.card:hover{ transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+.card img{ width:100%; height:180px; object-fit:cover; border-radius:8px; background: #eee; }
+.card h3{ margin:15px 0 5px 0; font-size:16px; color: #333; height: 45px; overflow: hidden; }
+.price{ color:#e63946; font-weight:700; font-size: 18px; margin-bottom: 15px; }
+.card button{ margin-top: auto; padding:10px; background:#232f3e; color:white; border:none; border-radius: 6px; cursor:pointer; font-weight: 600; transition: 0.2s; }
+.card button:hover{ background:#ff9900; color: #111; }
+
+.footer{ background:#131921; color:white; text-align:center; padding:30px; margin-top:40px; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="amazon2.html" class="logo">ShopX</a>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search from 20+ premium products...">
+        <button onclick="searchProducts()">Search</button>
+    </div>
+    <div class="nav-links">
+        <a href="account.html">Account</a>
+        <a href="order.html">Orders</a>
+        <a href="cart.html" id="cartCountBadge">Cart 🛒 (0)</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Mega Sale is Live</h1>
+    <p>Premium Gadgets & Lifestyle Essentials</p>
+</div>
+
+<div class="products" id="productContainer"></div>
+
+<div class="footer">
+    <p>© 2026 ShopX | Your All-in-One Store</p>
+</div>
+
+<script>
+// 1. PRODUCT DATABASE (20 ITEMS)
+const products = [
+    {id:1, name:"Gaming Laptop i9", price:95000, img:"https://images.unsplash.com/photo-1658262530868-f7460e2f071f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z2FtaW5nJTIwbGFwdG9wfGVufDB8fDB8fHww"},
+    {id:2, name:"Ultrabook Pro 14", price:65000, img:"https://images.unsplash.com/photo-1770278881151-7cd11eb115b0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHVsdHJhYm9vayUyMGxhcHRvcHxlbnwwfHwwfHx8MA%3D%3D"},
+    {id:3, name:"Iphone 15 Pro", price:79999, img:"https://images.unsplash.com/photo-1695619575474-9b45e37bc1e6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aXBob25lJTIwMTUlMjBwcm98ZW58MHx8MHx8fDA%3D"},
+    {id:4, name:"Wireless Noise Cancel Headphones", price:12999, img:"https://images.unsplash.com/photo-1599855129764-f4cc28295202?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8bm9pc2UlMjBjYW5jZWxsYXRpb24lMjBoZWFkcGhvbmVzfGVufDB8fDB8fHww"},
+    {id:5, name:"Apple Watch Series 11", price:24999, img:"https://images.unsplash.com/photo-1648991680226-796783b22903?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8YXBwbGUlMjB3YXRjaCUyMHNlcmllcyUyMDExfGVufDB8fDB8fHww"},
+    {id:6, name:"Mechanical RGB Keyboard", price:4500, img:"https://images.unsplash.com/photo-1595044426077-d36d9236d54a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8a2V5Ym9hcmR8ZW58MHx8MHx8fDA%3D"},
+    {id:7, name:"Gaming Mouse 16000 DPI", price:2999, img:"https://images.unsplash.com/photo-1632160871990-be30194885aa?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGdhbWluZyUyMG1vdXNlfGVufDB8fDB8fHww"},
+    {id:8, name:"Apple XDR display monitor", price:22000, img:"https://images.unsplash.com/photo-1628329835291-740f39024086?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8YXBwbGUlMjB4ZHIlMjBkaXNwbGF5fGVufDB8fDB8fHww"},
+    {id:9, name:"DSLR Camera Z6", price:115000, img:"https://images.unsplash.com/photo-1617036083087-ce31fac66b23?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGRzbHIlMjBjYW1lcmF8ZW58MHx8MHx8fDA%3D"},
+    {id:10, name:"Bluetooth Portable Speaker", price:3499, img:"https://images.unsplash.com/photo-1598034989845-48532781987e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGJsdWV0b290aCUyMHNwZWFrZXJ8ZW58MHx8MHx8fDA%3D"},
+    {id:11, name:"Tablet Air 11-inch", price:45000, img:"https://images.unsplash.com/photo-1682427286841-1f3ff788752b?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:12, name:"External SSD 1TB", price:8999, img:"https://media.istockphoto.com/id/1454256401/photo/external-ssd-drive-for-storing-information-personal-data.webp?a=1&b=1&s=612x612&w=0&k=20&c=bMgY83RueSkxu9_Zw1lSXrjN1xZQ47kHMqsct4wHLMU="},
+    {id:13, name:"Streaming Microphone", price:5500, img:"https://plus.unsplash.com/premium_photo-1682147208772-c4ae4db3ab7e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c3RyZWFtaW5nJTIwbWljcm9waG9uZXxlbnwwfHwwfHx8MA%3D%3D"},
+    {id:14, name:"Ergonomic Office Chair", price:12500, img:"https://images.unsplash.com/photo-1688578735352-9a6f2ac3b70a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZXJnb25vbWljJTIwb2ZmaWNlJTIwY2hhaXJ8ZW58MHx8MHx8fDA%3D"},
+    {id:15, name:"Fast Wireless Charger", price:1999, img:"https://images.unsplash.com/photo-1542222216855-78ff1bcf9252?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2lyZWxlc3MlMjBmYXN0JTIwY2hhcmdlcnxlbnwwfHwwfHx8MA%3D%3D"},
+    {id:16, name:"VR Headset Pro", price:35000, img:"https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=500"},
+    {id:17, name:"Action Camera 4K", price:15000, img:"https://plus.unsplash.com/premium_photo-1710409625145-f33714bdf870?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:18, name:"Smart Home Assistant", price:4999, img:"https://plus.unsplash.com/premium_photo-1758588849587-c39d0ccb2a06?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c21hcnQlMjBob21lJTIwYXNzaXN0YW5jZXxlbnwwfHwwfHx8MA%3D%3D"},
+    {id:19, name:"Gaming Console Z", price:49990, img:"https://images.unsplash.com/photo-1486401899868-0e435ed85128?w=500"},
+    {id:20, name:"Noise Buds Pro", price:2499, img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"}
+];
+
+const container = document.getElementById("productContainer");
+
+// 2. NAV UPDATER
+function updateCartCount(){
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const count = cart.reduce((total, item) => total + item.qty, 0);
+    document.getElementById("cartCountBadge").innerHTML = `Cart 🛒 (${count})`;
+}
+
+// 3. ADD TO CART LOGIC
+function addToCart(productId){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const product = products.find(p => p.id === productId);
+    
+    let existing = cart.find(item => item.id === productId);
+    if(existing){
+        existing.qty += 1;
+    } else {
+        cart.push({...product, qty: 1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(`${product.name} added to cart!`);
+}
+
+// 4. DISPLAY LOGIC
+function displayProducts(list) {
+    container.innerHTML = "";
+    list.forEach(item => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="${item.img}" alt="${item.name}">
+                <h3>${item.name}</h3>
+                <p class="price">₹${item.price.toLocaleString()}</p>
+                <button onclick="addToCart(${item.id})">Add to Cart</button>
+            </div>
+        `;
+    });
+}
+
+// 5. SEARCH LOGIC
+function searchProducts() {
+    const val = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(val));
+    displayProducts(filtered);
+}
+
+// Initialize
+displayProducts(products);
+updateCartCount();
+
+// Enter key for Search
+document.getElementById("searchInput").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") searchProducts();
+});
+</script>
+</body>
+</html>

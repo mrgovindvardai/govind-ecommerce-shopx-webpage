@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart - ShopX</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:Poppins, sans-serif; }
+body{ background:#f4f6f9; }
+
+/* HEADER */
+.header{ background:#131921; color:white; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; }
+.header a{ color:#ff9900; text-decoration:none; }
+
+/* MAIN LAYOUT */
+.cart-container{ max-width:1200px; margin:40px auto; display:grid; grid-template-columns:2fr 1fr; gap:30px; padding: 0 20px; }
+
+/* CART ITEMS */
+.cart-items{ display:flex; flex-direction:column; gap:20px; }
+.cart-item{ background:white; padding:20px; display:flex; gap:20px; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.08); align-items: center; }
+.cart-item img{ width:120px; height:120px; object-fit:cover; border-radius:8px; }
+.item-details{ flex:1; }
+.item-details h3{ margin-bottom:5px; }
+.item-price{ color: #e63946; font-weight: 600; margin-bottom: 10px; }
+.quantity{ margin-top:10px; display: flex; align-items: center; gap: 10px; }
+.quantity input{ width:60px; padding:5px; border: 1px solid #ccc; border-radius: 4px; }
+
+.remove-btn{ background:#e63946; color:white; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; margin-top: 15px; transition: 0.3s; }
+.remove-btn:hover{ background: #c12a36; }
+
+/* SUMMARY */
+.summary{ background:white; padding:25px; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.08); height:fit-content; position: sticky; top: 20px; }
+.summary h2{ margin-bottom:20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.summary-row{ display: flex; justify-content: space-between; margin-bottom: 10px; }
+.total-row{ font-size: 1.2rem; font-weight: 600; color: #131921; margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; }
+
+.checkout-btn{ width:100%; padding:15px; background:#ff9900; border:none; border-radius:5px; cursor:pointer; font-weight:600; font-size: 16px; margin-top: 20px; transition: 0.3s; }
+.checkout-btn:hover{ background: #e68a00; }
+
+.empty-msg { text-align: center; padding: 50px; background: white; border-radius: 10px; grid-column: span 2; }
+
+@media(max-width:900px){ .cart-container{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Your Shopping Cart</h1>
+    <a href="amazon2.html"><h3>← Continue Shopping</h3></a>
+</div>
+
+<div class="cart-container" id="cartContainer">
+    </div>
+
+<script>
+// Function to load and display cart items
+function displayCart() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const container = document.getElementById("cartContainer");
+    
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div class="empty-msg">
+                <h2>Your cart is currently empty!</h2>
+                <br>
+                <a href="amazon2.html" style="color:#ff9900; text-decoration:none; font-weight:600;">Go add some products →</a>
+            </div>`;
+        return;
+    }
+
+    let itemsHtml = '<div class="cart-items">';
+    let subtotal = 0;
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        
+        itemsHtml += `
+            <div class="cart-item">
+                <img src="${item.img}" alt="${item.name}">
+                <div class="item-details">
+                    <h3>${item.name}</h3>
+                    <p class="item-price">₹${item.price.toLocaleString()}</p>
+                    <div class="quantity">
+                        <span>Quantity:</span>
+                        <input type="number" min="1" value="${item.qty}" onchange="updateQuantity(${item.id}, this.value)">
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${item.id})">Remove Item</button>
+                </div>
+                <div style="text-align:right">
+                    <p>Subtotal</p>
+                    <p><strong>₹${itemTotal.toLocaleString()}</strong></p>
+                </div>
+            </div>
+        `;
+    });
+
+    itemsHtml += '</div>';
+
+    const shipping = subtotal > 10000 ? 0 : 499; // Free shipping over 10k
+    const grandTotal = subtotal + shipping;
+
+    const summaryHtml = `
+        <div class="summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row"><span>Items (${cart.length}):</span> <span>₹${subtotal.toLocaleString()}</span></div>
+            <div class="summary-row"><span>Shipping:</span> <span>${shipping === 0 ? 'FREE' : '₹' + shipping}</span></div>
+            <div class="total-row summary-row">
+                <span>Order Total:</span>
+                <span>₹${grandTotal.toLocaleString()}</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()"> Proceed to Checkout </button> 
+        </div>
+    `;
+
+    container.innerHTML = itemsHtml + summaryHtml;
+}
+
+// Function to update quantity
+function updateQuantity(productId, newQty) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const itemIndex = cart.findIndex(item => item.id === productId);
+    
+    if (itemIndex !== -1) {
+        cart[itemIndex].qty = parseInt(newQty);
+        if (cart[itemIndex].qty < 1) cart[itemIndex].qty = 1;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+    }
+}
+
+// Function to remove item
+function removeItem(productId) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart = cart.filter(item => item.id !== productId);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function checkout() {
+
+    window.location.href = "payment.html";
+}
+
+// Run on load
+displayCart();
+</script>
+
+</body>
+</html>

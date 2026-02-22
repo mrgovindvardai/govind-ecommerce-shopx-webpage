@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - ShopX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#111);
+color:#fff;
+}
+
+/* LOGIN CONTAINER */
+.login-container{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+padding:50px;
+border-radius:25px;
+width:350px;
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+text-align:center;
+animation:fadeIn 1s ease forwards;
+}
+
+.login-container h1{
+margin-bottom:30px;
+font-weight:800;
+}
+
+.input-group{
+margin-bottom:20px;
+text-align:left;
+}
+
+.input-group label{
+font-size:14px;
+opacity:0.7;
+}
+
+.input-group input{
+width:100%;
+padding:12px;
+margin-top:5px;
+border:none;
+border-radius:10px;
+outline:none;
+background:#222;
+color:#fff;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+background:#0071e3;
+color:#fff;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+margin-top:15px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.extra{
+margin-top:20px;
+font-size:14px;
+opacity:0.7;
+}
+
+.extra a{
+color:#fff;
+text-decoration:none;
+font-weight:600;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+<h1>ShopX</h1>
+
+<form onsubmit="loginUser(event)">
+<div class="input-group">
+<label>Email</label>
+<input type="email" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" required>
+</div>
+
+<button type="submit"> <a href="amazon2.html"></a> Sign In</button>
+</form>
+
+<div class="extra">
+Don't have an account? <a href="createacc.html">Create one</a>
+</div>
+
+</div>
+
+<script>
+
+function loginUser(event){
+event.preventDefault();
+
+/* Simple demo login logic */
+window.location.href="amazon2.html";
+}
+
+</script>
+
+</body>
+</html>

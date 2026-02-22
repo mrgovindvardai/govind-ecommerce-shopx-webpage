@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account - ShopX</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+.header{
+    background:#131921;
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header a{
+    color:#ff9900;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* DASHBOARD */
+.dashboard{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:30px;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+/* SIDEBAR */
+.sidebar{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:10px 0;
+    cursor:pointer;
+    border-bottom:1px solid #eee;
+}
+
+.sidebar li:hover{
+    color:#ff9900;
+}
+
+/* CONTENT */
+.content{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.info-row{
+    margin-bottom:10px;
+}
+
+button{
+    padding:8px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.edit-btn{
+    background:#ff9900;
+}
+
+.remove-btn{
+    background:#e63946;
+    color:white;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>My Account</h1>
+    <a href="amazon2.html">← Back to Shop</a>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>Account Menu</h3>
+        <ul>
+            <li>Profile</li>
+            <li>Addresses</li>
+            <li>Payment Methods</li>
+            <li>Orders</li>
+            <li>Wishlist</li>
+            <li>Security Settings</li>
+            <li>Logout</li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+
+        <!-- PROFILE -->
+        <div class="card">
+            <h2>Profile Information</h2>
+            <div class="info-row"><strong>Name:</strong> Govind Vardai</div>
+            <div class="info-row"><strong>Email:</strong> govindvardai@email.com</div>
+            <div class="info-row"><strong>Phone:</strong> +91 0000000001</div>
+            <button class="edit-btn">Edit Profile</button>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="card">
+            <h2>Saved Addresses</h2>
+            <div class="info-row">
+                <strong>Home:</strong><br>
+                123 MG Road,<br>
+                Bangalore, Karnataka - 560001<br>
+                India
+            </div>
+            <button class="edit-btn">Edit Address</button>
+            <button class="remove-btn">Remove</button>
+        </div>
+
+        <!-- PAYMENT -->
+        <div class="card">
+            <h2>Saved Payment Methods</h2>
+            <div class="info-row">
+                Visa **** **** **** 4589 <br>
+                Expiry: 09/28
+            </div>
+            <button class="edit-btn">Add New Card</button>
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div class="card">
+            <h2>Recent Orders</h2>
+            <div class="info-row">Gaming Laptop — Delivered</div>
+            <div class="info-row">Wireless Headphones — Shipped</div>
+            <button class="edit-btn">View All Orders</button>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="card">
+            <h2>Security Settings</h2>
+            <div class="info-row">Password: ********</div>
+            <button class="edit-btn">Change Password</button>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

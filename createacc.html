@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - ShopX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .signup-container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: #131921;
+            margin-bottom: 30px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .logo span {
+            color: #ff9900;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff9900;
+            box-shadow: 0 0 5px rgba(255, 153, 0, 0.3);
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff9900;
+            border: none;
+            border-radius: 6px;
+            color: #131921;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-signup:hover {
+            background-color: #e68a00;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-text a {
+            color: #0066c0;
+            text-decoration: none;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+            color: #c45500;
+        }
+
+        .divider {
+            margin: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <a href="amazon2.html" class="logo">Shop<span>X</span></a>
+        
+        <h2>Create Account</h2>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="name">Your name</label>
+                <input type="text" id="name" placeholder="First and last name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="At least 6 characters" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm">Re-enter password</label>
+                <input type="password" id="confirm" required>
+            </div>
+
+            <button type="submit" class="btn-signup"> <a href="amazon2.html"></a> Create your ShopX account</button>
+        </form>
+
+        <p class="footer-text">
+            By creating an account, you agree to ShopX's <br>
+            <a href="#">Conditions of Use</a> and <a href="#">Privacy Notice</a>.
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="footer-text">
+            Already have an account? <a href="login.html">Sign in</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm').value;
+
+            if (password !== confirm) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // Save user info to localStorage so account.html can read it
+            const userData = {
+                name: name,
+                email: email,
+                isLoggedIn: true
+            };
+            
+            localStorage.setItem('userProfile', JSON.stringify(userData));
+
+            alert("Account created successfully!");
+            window.location.href = 'amazon2.html'; // Redirect to main shop
+        });
+    </script>
+
+</body>
+</html>
